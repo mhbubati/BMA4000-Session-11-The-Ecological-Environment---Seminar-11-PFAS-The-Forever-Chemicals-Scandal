@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PFAS – Forever Chemicals Case Study</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: #f4f7fc;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .activity-container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 51, 102, 0.15);
+            padding: 40px 45px;
+            border-top: 8px solid #003366;
+        }
+
+        .header {
+            border-bottom: 3px solid #003366;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .header .module-code {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #003366;
+            text-transform: uppercase;
+        }
+
+        .header .session-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #003366;
+            margin-top: 4px;
+        }
+
+        .header .activity-type {
+            font-size: 16px;
+            color: #555;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #003366;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 24px;
+            border-left: 4px solid #003366;
+            padding-left: 16px;
+            background: #f5f7fa;
+            padding: 12px 18px;
+            border-radius: 4px;
+        }
+
+        .case-link {
+            background: #e8f0fe;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            border-left: 5px solid #003366;
+        }
+
+        .case-link a {
+            color: #003366;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .case-link a:hover {
+            text-decoration: underline;
+        }
+
+        .case-summary {
+            background: #f9fbfd;
+            padding: 16px 22px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            border: 1px dashed #003366;
+        }
+
+        .case-summary p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #1e2e3f;
+        }
+
+        .case-summary strong {
+            color: #003366;
+        }
+
+        .discussion-notice {
+            background: #fef7e0;
+            border-left: 5px solid #F1C40F;
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #5a4a00;
+            line-height: 1.6;
+        }
+
+        .discussion-notice strong {
+            color: #7a6200;
+        }
+
+        .question-block {
+            background: #fafcff;
+            border: 1.5px solid #dce5ef;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            transition: border-color 0.2s;
+        }
+
+        .question-block:hover {
+            border-color: #003366;
+        }
+
+        .question-block.discussion-question {
+            border-color: #F1C40F;
+            background: #fffcf0;
+        }
+
+        .question-block.discussion-question:hover {
+            border-color: #d4a800;
+        }
+
+        .question-label {
+            font-weight: 700;
+            font-size: 16px;
+            color: #003366;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .question-label .q-num {
+            display: inline-block;
+            background: #003366;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            width: 28px;
+            height: 28px;
+            text-align: center;
+            line-height: 28px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .question-block.discussion-question .question-label .q-num {
+            background: #F1C40F;
+            color: #003366;
+        }
+
+        .question-text {
+            font-size: 15px;
+            color: #1e2e3f;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            padding-left: 40px;
+        }
+
+        .question-text .emoji-big {
+            font-size: 20px;
+        }
+
+        .question-text ul {
+            margin-top: 6px;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #1e2e3f;
+        }
+
+        .question-text ul li {
+            margin-bottom: 2px;
+        }
+
+        .editable-textarea {
+            width: 100%;
+            min-height: 90px;
+            padding: 12px 16px;
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+            border: 2px solid #dce5ef;
+            border-radius: 10px;
+            background: #ffffff;
+            resize: vertical;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            color: #1a2a3a;
+            overflow: hidden;
+        }
+
+        .editable-textarea:focus {
+            outline: none;
+            border-color: #003366;
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.12);
+        }
+
+        .editable-textarea::placeholder {
+            color: #a0b3cc;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .hint-text {
+            font-size: 13px;
+            color: #5f7a9a;
+            margin-top: 6px;
+            padding-left: 4px;
+        }
+
+        .hint-text i {
+            font-style: normal;
+            background: #eef3f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 36px 0 20px 0;
+            padding-top: 24px;
+            border-top: 2px solid #e6edf5;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0f4fa;
+            color: #003366;
+        }
+
+        .btn-primary {
+            background: #003366;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #002244;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 51, 102, 0.30);
+        }
+
+        .btn-danger {
+            background: #fce8e8;
+            color: #9e2a2a;
+        }
+
+        .btn-danger:hover {
+            background: #f5d0d0;
+        }
+
+        .reset-confirm {
+            display: none;
+            background: #fef7e0;
+            color: #7a6200;
+            padding: 10px 18px;
+            border-radius: 10px;
+            margin-top: 12px;
+            border: 1px solid #f0d060;
+            font-weight: 500;
+        }
+
+        .reset-confirm.show {
+            display: block;
+        }
+
+        .sources-box,
+        .takeaways-box {
+            background: #f0f4fa;
+            border-radius: 12px;
+            padding: 20px 26px;
+            margin-top: 28px;
+            border-left: 5px solid #003366;
+        }
+
+        .sources-box h4,
+        .takeaways-box h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #003366;
+            margin-bottom: 8px;
+        }
+
+        .sources-box ul,
+        .takeaways-box ul {
+            padding-left: 22px;
+            color: #1e2e3f;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .sources-box ul li {
+            margin-bottom: 4px;
+        }
+
+        .sources-box ul li a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .sources-box ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .takeaways-box ul li {
+            list-style-type: "✅ ";
+            padding-left: 6px;
+            margin-bottom: 2px;
+        }
+
+        .module-footer {
+            background: #e6edf5;
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 15px;
+            color: #003366;
+            border: 1px solid #dce5ef;
+            line-height: 1.8;
+        }
+
+        .module-footer strong {
+            font-weight: 700;
+        }
+
+        .module-footer a {
+            color: #003366;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .module-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .one-thing {
+            background: #003366;
+            color: white;
+            padding: 16px 22px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .one-thing span {
+            display: block;
+            font-size: 14px;
+            font-weight: 400;
+            margin-top: 6px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 650px) {
+            .activity-container {
+                padding: 24px 18px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .question-text {
+                padding-left: 0;
+            }
+            .question-label .q-num {
+                display: inline-block;
+                margin-bottom: 6px;
+            }
+            .action-bar {
+                flex-direction: column;
+            }
+            .btn {
+                justify-content: center;
+            }
+            .one-thing {
+                font-size: 15px;
+                padding: 14px 16px;
+            }
+            .module-footer {
+                font-size: 14px;
+                padding: 12px 16px;
+            }
+            .discussion-notice {
+                font-size: 14px;
+                padding: 12px 16px;
+            }
+        }
+
+        @media print {
+            .action-bar {
+                display: none !important;
+            }
+            .reset-confirm {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="activity-container" id="activityContainer">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="module-code">BMA4000-20 | THE BUSINESS ENVIRONMENT</div>
+            <div class="session-title">Session 11: Ecology & Climate Change</div>
+            <div class="activity-type">📝 Case Study – PFAS "Forever Chemicals"</div>
+        </div>
+
+        <h1>🧪 PFAS: The "Forever Chemicals" Scandal</h1>
+        <div class="subtitle">Read the case, analyse the environmental and business implications, and answer the questions below.</div>
+
+        <!-- CASE LINK -->
+        <div class="case-link">
+            📰 <strong>Read the full article:</strong>
+            <a href="https://www.theguardian.com/environment/2025/jan/15/high-risk-sites-uk-forever-chemicals-hotspots-pfas" target="_blank">
+                The Guardian – 'High-risk sites': where are the UK's 'forever chemical' hotspots?
+            </a>
+            <br />
+            <span style="font-size: 14px; color: #555; display: block; margin-top: 4px;">
+                🔗 Open this link in a new tab. Read the article carefully before answering the questions below.
+            </span>
+        </div>
+
+        <!-- CASE SUMMARY -->
+        <div class="case-summary">
+            <p>
+                <strong>📌 What are PFAS?</strong> PFAS (per- and polyfluoroalkyl substances) are a family of more than 10,000 synthetic chemicals used in consumer products and industrial processes. They are known as <strong>"forever chemicals"</strong> because they do not naturally break down in the environment. Some are toxic, accumulate in living organisms, and have been linked to cancers, immune deficiency, hormone disruption, and developmental problems.
+                <br /><br />
+                <strong>📍 The UK Situation:</strong> A report for the Environment Agency has identified more than <strong>10,000 "high-risk sites"</strong> contaminated with PFAS across the UK. These include firefighting training sites, chemical plants, former RAF bases, airports, sewage treatment plants, and landfills. The cost to decontaminate UK sites already polluted could reach <strong>£428 million annually</strong> for the next 20 years.
+            </p>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- QUESTION 1 – SUMMARY -->
+        <!-- ========================================================== -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">1</span> 📖 Summary
+            </div>
+            <div class="question-text">
+                <span class="emoji-big">✍️</span>
+                <strong>What are PFAS and why are they called "forever chemicals"?</strong>
+                <br />Write a <strong>2-3 sentence summary</strong> explaining what PFAS are, why they are a concern, and how they got their nickname.
+            </div>
+            <textarea class="editable-textarea" id="q1_summary" placeholder="Type your summary here... What are PFAS? Why are they called 'forever chemicals'? Why are they a concern for the environment and health?"></textarea>
+            <div class="hint-text"><i>💡 Hint:</i> Think about their chemical structure, persistence in the environment, and their impact on human health.</div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- QUESTION 2 – HIGH-RISK SITES -->
+        <!-- ========================================================== -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">2</span> 🗺️ High-Risk Sites
+            </div>
+            <div class="question-text">
+                <span class="emoji-big">📍</span>
+                <strong>What types of sites are identified as "high-risk" PFAS contamination hotspots in the UK?</strong>
+                <br />Identify <strong>at least four different types</strong> of sites mentioned in the article and give a brief example of each.
+            </div>
+            <textarea class="editable-textarea" id="q2_sites" placeholder="Type your answer here... Which sites are identified? Give examples from the article."></textarea>
+            <div class="hint-text"><i>💡 Hint:</i> Look for: firefighting training sites, chemical plants, RAF bases, airports, sewage treatment plants, and landfills.</div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- QUESTION 3 – BUSINESS IMPACT -->
+        <!-- ========================================================== -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">3</span> 🏢 Business Impact
+            </div>
+            <div class="question-text">
+                <span class="emoji-big">💼</span>
+                <strong>How are businesses affected by the PFAS contamination issue?</strong>
+                <br />Consider:
+                <ul>
+                    <li>Which industries are most affected?</li>
+                    <li>What are the financial and reputational risks?</li>
+                    <li>What legal actions are being taken against businesses?</li>
+                </ul>
+            </div>
+            <textarea class="editable-textarea" id="q3_business" placeholder="Type your analysis here... Which industries? What risks do they face? What legal actions are mentioned?"></textarea>
+            <div class="hint-text"><i>💡 Hint:</i> Think about chemical manufacturers (AGC, Angus Fire), water companies, the Ministry of Defence, and landfill operators.</div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- QUESTION 4 – REGULATORY RESPONSE -->
+        <!-- ========================================================== -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">4</span> ⚖️ Regulatory Response
+            </div>
+            <div class="question-text">
+                <span class="emoji-big">📜</span>
+                <strong>How are governments and regulators responding to the PFAS issue in the UK?</strong>
+                <br />Consider:
+                <ul>
+                    <li>What is the Environment Agency doing?</li>
+                    <li>What is the Drinking Water Inspectorate (DWI) doing?</li>
+                    <li>What guidance or regulations have been introduced?</li>
+                </ul>
+            </div>
+            <textarea class="editable-textarea" id="q4_regulation" placeholder="Type your analysis here... What are regulators doing about PFAS?"></textarea>
+            <div class="hint-text"><i>💡 Hint:</i> Look for: Environment Agency investigations, DWI guidance (0.1 µg/l limit), monitoring programmes, and UK REACH restrictions.</div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- QUESTION 5 – CONSUMER IMPACT -->
+        <!-- ========================================================== -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">5</span> 🛒 Consumer Impact
+            </div>
+            <div class="question-text">
+                <span class="emoji-big">👥</span>
+                <strong>What does the PFAS issue mean for consumers?</strong>
+                <br />Consider:
+                <ul>
+                    <li>How are consumers exposed to PFAS?</li>
+                    <li>What are the health concerns?</li>
+                    <li>What choices do consumers have?</li>
+                </ul>
+            </div>
+            <textarea class="editable-textarea" id="q5_consumer" placeholder="Type your analysis here... How are consumers affected? What choices do they have?"></textarea>
+            <div class="hint-text"><i>💡 Hint:</i> Think about drinking water, consumer products (cosmetics, non-stick pans, waterproof clothing), and the DWI's guidance on water safety.</div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- QUESTION 6 – SOLUTIONS -->
+        <!-- ========================================================== -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">6</span> 💡 Solutions
+            </div>
+            <div class="question-text">
+                <span class="emoji-big">🔧</span>
+                <strong>What can businesses and government do to address the PFAS issue?</strong>
+                <br />Consider:
+                <ul>
+                    <li>How can businesses reduce their use of PFAS?</li>
+                    <li>What alternatives are available?</li>
+                    <li>What is the role of government in clean-up and regulation?</li>
+                </ul>
+            </div>
+            <textarea class="editable-textarea" id="q6_solutions" placeholder="Type your analysis here... What can businesses and government do?"></textarea>
+            <div class="hint-text"><i>💡 Hint:</i> Think about product redesign, supply chain management, investment in clean-up, and stricter regulations.</div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- QUESTION 7 – KEY TAKEAWAY -->
+        <!-- ========================================================== -->
+        <div class="question-block">
+            <div class="question-label">
+                <span class="q-num">7</span> 🏆 Your Takeaway
+            </div>
+            <div class="question-text">
+                <span class="emoji-big">📌</span>
+                <strong>What's the ONE thing you'll remember from this case study?</strong>
+                <br />In <strong>one sentence</strong> – what is the single most important lesson for your future career?
+            </div>
+            <textarea class="editable-textarea" id="q7_takeaway" placeholder="One sentence. Make it count. No fluff." style="min-height:60px;"></textarea>
+            <div class="hint-text"><i>💡 Hint:</i> Think about the BIG PICTURE – what does this case teach you about business, the environment, and regulation?</div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- QUESTION 8 – POST-DISCUSSION REFLECTION -->
+        <!-- ========================================================== -->
+        <div class="question-block discussion-question">
+            <div class="question-label">
+                <span class="q-num">8</span> 🗣️ Post-Discussion Reflection
+            </div>
+            <div class="question-text">
+                <span class="emoji-big">💬</span>
+                <strong>After the class discussion, what is ONE new insight you gained?</strong>
+                <br />
+                <strong>⚠️ Important:</strong> This question should be completed <strong>AFTER</strong> the class discussion.
+                <br /><br />
+                Listen to your classmates' perspectives, then write your reflection below:
+                <ul>
+                    <li>What did you hear that you hadn't considered before?</li>
+                    <li>Did your opinion change on any aspect of the case?</li>
+                    <li>What is the most valuable insight you gained from the discussion?</li>
+                </ul>
+            </div>
+            <textarea class="editable-textarea" id="q8_reflection" placeholder="Write your reflection here... AFTER the class discussion. What new insights did you gain from your classmates? Did your thinking change? What will you remember?" style="min-height:100px;"></textarea>
+            <div class="hint-text"><i>💡 Hint:</i> Think about the discussion questions – who should pay for clean-up? Should businesses be held accountable? What does this mean for consumers? How does this connect to PESTLE and CSR?</div>
+        </div>
+
+        <!-- DISCUSSION NOTICE – Reminder for students -->
+        <div class="discussion-notice">
+            <strong>🗣️ Remember:</strong> Question 8 is for <strong>AFTER</strong> the class discussion.
+            <br />
+            Engage with your classmates, listen to their perspectives, and then complete Question 8 to capture your learning.
+            <br />
+            <span style="font-size: 14px;">💡 Your tutor will facilitate the discussion – be ready to share your thoughts!</span>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ONE THING – THE BIG IDEA -->
+        <!-- ========================================================== -->
+        <div class="one-thing">
+            🌊 The Business Environment – The One Thing
+            <span>
+                "You can't control the waves – but you can learn to ride them.
+                Environmental regulation is one of those waves. It's coming – and it will change how businesses operate.
+                Companies that adapt early will thrive. Those that ignore it will sink."
+            </span>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- ACTION BUTTONS -->
+        <!-- ========================================================== -->
+        <div class="action-bar">
+            <button class="btn btn-primary" id="savePdfBtn">📄 Save as PDF</button>
+            <button class="btn btn-danger" id="resetBtn">🔄 Reset Answers</button>
+            <span style="margin-left:auto; font-size:14px; color:#5f7a9a; align-self:center;">
+                ⏳ Your answers are saved in your browser until you reset.
+            </span>
+        </div>
+
+        <div id="resetConfirm" class="reset-confirm">
+            ✅ All answers have been cleared. Start fresh!
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- SOURCES -->
+        <!-- ========================================================== -->
+        <div class="sources-box">
+            <h4>📚 Sources & Further Reading</h4>
+            <ul>
+                <li>The Guardian (2025) – <em>"'High-risk sites': where are the UK's 'forever chemical' hotspots?"</em> – <a href="https://www.theguardian.com/environment/2025/jan/15/high-risk-sites-uk-forever-chemicals-hotspots-pfas" target="_blank">Read the full article</a></li>
+                <li>Drinking Water Inspectorate (DWI) – <em>"PFAS and Forever Chemicals"</em> – <a href="https://www.dwi.gov.uk/pfas-and-forever-chemicals/" target="_blank">DWI Guidance on PFAS</a></li>
+                <li>Morrison, J. (2020) <em>The Global Business Environment.</em> 5th Ed. Palgrave MacMillan – Chapter on Ecology</li>
+                <li>UK Environment Agency – <em>"PFAS and water quality"</em> – <a href="https://www.gov.uk/government/organisations/environment-agency" target="_blank">Environment Agency Website</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- KEY TAKEAWAYS -->
+        <!-- ========================================================== -->
+        <div class="takeaways-box">
+            <h4>🎯 Key Takeaways from This Activity</h4>
+            <ul>
+                <li><strong>Environmental issues are business issues</strong> – ignoring them comes with financial and reputational risks.</li>
+                <li><strong>Regulation is coming</strong> – governments are increasingly regulating harmful substances like PFAS.</li>
+                <li><strong>Consumers are paying attention</strong> – demand for sustainable and safe products is growing.</li>
+                <li><strong>Businesses can adapt</strong> – proactive companies can turn environmental challenges into opportunities.</li>
+                <li><strong>Clean-up is expensive</strong> – the cost of decontamination can run into billions, making prevention more cost-effective.</li>
+            </ul>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- MODULE FOOTER -->
+        <!-- ========================================================== -->
+        <div class="module-footer">
+            <strong>Module:</strong> BMA4000-20 – The Business Environment &nbsp;|&nbsp;
+            <strong>Module Leader:</strong> Mohammad Hbubati &nbsp;|&nbsp;
+            <strong>Email:</strong> <a href="mailto:m.hbubati@bathspa.ac.uk">m.hbubati@bathspa.ac.uk</a>
+        </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT – Auto-expand + PDF + Reset -->
+    <!-- ============================================================ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+    </script>
+
+    <script>
+        (function() {
+
+            const container = document.getElementById('activityContainer');
+            const resetBtn = document.getElementById('resetBtn');
+            const saveBtn = document.getElementById('savePdfBtn');
+            const confirmDiv = document.getElementById('resetConfirm');
+            const textareas = container.querySelectorAll('.editable-textarea');
+
+            const STORAGE_KEY = 'pfas_case_study_activity';
+
+            // ---- Auto-expand textareas ----
+            function autoExpand(el) {
+                el.style.height = 'auto';
+                el.style.height = el.scrollHeight + 'px';
+            }
+
+            textareas.forEach(ta => {
+                ta.addEventListener('input', function() {
+                    autoExpand(this);
+                    saveToLocalStorage();
+                });
+                setTimeout(() => autoExpand(ta), 50);
+            });
+
+            // ---- Save to localStorage ----
+            function saveToLocalStorage() {
+                const data = {};
+                textareas.forEach(ta => {
+                    data[ta.id] = ta.value;
+                });
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                } catch (e) { /* ignore */ }
+            }
+
+            // ---- Load from localStorage ----
+            function loadFromLocalStorage() {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    if (!stored) return;
+                    const data = JSON.parse(stored);
+                    textareas.forEach(ta => {
+                        if (data[ta.id] !== undefined && data[ta.id] !== null) {
+                            ta.value = data[ta.id];
+                            setTimeout(() => autoExpand(ta), 50);
+                        }
+                    });
+                } catch (e) { /* ignore */ }
+            }
+
+            // ---- Reset all answers ----
+            function resetAllAnswers() {
+                const userConfirmed = confirm(
+                    '⚠️ Are you sure you want to clear ALL your answers?\n\n' +
+                    'This cannot be undone (unless you have saved a PDF).'
+                );
+                if (!userConfirmed) return;
+
+                textareas.forEach(ta => {
+                    ta.value = '';
+                    ta.style.height = 'auto';
+                });
+                localStorage.removeItem(STORAGE_KEY);
+
+                confirmDiv.classList.add('show');
+                setTimeout(() => {
+                    confirmDiv.classList.remove('show');
+                }, 4000);
+            }
+
+            // ---- Expand ALL before PDF ----
+            function expandAllForPDF() {
+                textareas.forEach(ta => {
+                    ta.style.height = 'auto';
+                    ta.style.height = ta.scrollHeight + 'px';
+                });
+            }
+
+            // ---- Save as PDF ----
+            function saveAsPDF() {
+                if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') {
+                    document.activeElement.blur();
+                }
+
+                saveToLocalStorage();
+                expandAllForPDF();
+
+                setTimeout(() => {
+                    const opt = {
+                        margin: [0.6, 0.6, 0.6, 0.6],
+                        filename: 'BMA4000_Session11_PFAS_CaseStudy_MyAnswers.pdf',
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: {
+                            scale: 2,
+                            letterRendering: true,
+                            useCORS: true,
+                            logging: false,
+                            windowHeight: container.scrollHeight + 500,
+                            height: container.scrollHeight + 500
+                        },
+                        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                    };
+
+                    html2pdf().set(opt).from(container).save().then(() => {
+                        textareas.forEach(ta => {
+                            setTimeout(() => autoExpand(ta), 100);
+                        });
+                    });
+                }, 300);
+            }
+
+            // ---- Event listeners ----
+            textareas.forEach(ta => {
+                ta.addEventListener('blur', saveToLocalStorage);
+            });
+
+            resetBtn.addEventListener('click', resetAllAnswers);
+            saveBtn.addEventListener('click', saveAsPDF);
+
+            window.addEventListener('beforeunload', saveToLocalStorage);
+
+            // ---- Load saved data ----
+            loadFromLocalStorage();
+
+            console.log('✅ PFAS Case Study UPDATED – Question 8 (Post-Discussion Reflection) added!');
+            console.log('📧 Module: BMA4000-20 – The Business Environment');
+            console.log('📧 Module Leader: Mohammad Hbubati - m.hbubati@bathspa.ac.uk');
+
+        })();
+    </script>
+
+</body>
+</html>
