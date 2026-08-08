@@ -11,115 +11,265 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary: #003366;
+            --primary-light: #004080;
+            --accent: #F1C40F;
+            --bg: #f4f7fc;
+            --text: #1e2e3f;
+            --muted: #5f7a9a;
+        }
+
         body {
             font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
-            background: #f4f7fc;
-            display: flex;
-            justify-content: center;
-            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
             min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Subtle floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(10px) scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Reading progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #003366 0%, #F1C40F 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
         }
 
         .activity-container {
             max-width: 1000px;
             width: 100%;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 12px 40px rgba(0, 51, 102, 0.15);
-            padding: 40px 45px;
-            border-top: 8px solid #003366;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 55px;
+            border-top: 8px solid var(--primary);
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Sound toggle */
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            z-index: 1001;
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.3);
+        }
+
+        .sound-toggle:hover {
+            background: var(--primary-light);
+            transform: scale(1.05);
         }
 
         .header {
-            border-bottom: 3px solid #003366;
-            padding-bottom: 16px;
-            margin-bottom: 24px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .header .module-code {
             font-size: 14px;
             font-weight: 700;
             letter-spacing: 1.5px;
-            color: #003366;
+            color: var(--primary);
             text-transform: uppercase;
         }
 
         .header .session-title {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
-            color: #003366;
-            margin-top: 4px;
+            color: var(--primary);
+            margin-top: 6px;
         }
 
         .header .activity-type {
             font-size: 16px;
             color: #555;
             font-weight: 500;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         h1 {
-            font-size: 28px;
-            color: #003366;
-            margin-bottom: 6px;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            animation: fadeIn 1s ease 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .subtitle {
             font-size: 17px;
             color: #555;
-            margin-bottom: 24px;
-            border-left: 4px solid #003366;
-            padding-left: 16px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary);
+            padding: 14px 20px;
             background: #f5f7fa;
-            padding: 12px 18px;
-            border-radius: 4px;
+            border-radius: 6px;
+            animation: fadeIn 1s ease 0.4s both;
         }
 
         .case-link {
-            background: #e8f0fe;
-            padding: 14px 20px;
-            border-radius: 10px;
-            margin-bottom: 24px;
-            border-left: 5px solid #003366;
+            background: linear-gradient(135deg, #e8f0fe 0%, #f0f4fa 100%);
+            padding: 18px 24px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.08);
+            animation: slideInLeft 0.6s ease 0.6s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         .case-link a {
-            color: #003366;
+            color: var(--primary);
             font-weight: 700;
             text-decoration: none;
+            transition: color 0.3s;
         }
 
         .case-link a:hover {
             text-decoration: underline;
+            color: var(--primary-light);
         }
 
         .case-summary {
-            background: #f9fbfd;
-            padding: 16px 22px;
-            border-radius: 10px;
-            margin-bottom: 24px;
-            border: 1px dashed #003366;
+            background: linear-gradient(135deg, #f9fbfd 0%, #f0f4fa 100%);
+            padding: 20px 26px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px dashed var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.08);
+            animation: slideInRight 0.6s ease 0.8s both;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         .case-summary p {
             font-size: 15px;
-            line-height: 1.7;
-            color: #1e2e3f;
+            line-height: 1.8;
+            color: var(--text);
         }
 
         .case-summary strong {
-            color: #003366;
+            color: var(--primary);
         }
 
         .discussion-notice {
-            background: #fef7e0;
-            border-left: 5px solid #F1C40F;
-            padding: 14px 20px;
-            border-radius: 8px;
-            margin: 20px 0;
+            background: linear-gradient(135deg, #fef7e0 0%, #fff9e6 100%);
+            border-left: 5px solid var(--accent);
+            padding: 16px 22px;
+            border-radius: 10px;
+            margin: 24px 0;
             font-size: 15px;
             color: #5a4a00;
             line-height: 1.6;
+            box-shadow: 0 4px 12px rgba(241, 196, 15, 0.15);
         }
 
         .discussion-notice strong {
@@ -129,19 +279,29 @@
         .question-block {
             background: #fafcff;
             border: 1.5px solid #dce5ef;
-            border-radius: 12px;
-            padding: 20px 24px;
-            margin-bottom: 24px;
-            transition: border-color 0.2s;
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(30px);
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.08);
+        }
+
+        .question-block.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .question-block:hover {
-            border-color: #003366;
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(0, 51, 102, 0.12);
+            transform: translateY(-2px);
         }
 
         .question-block.discussion-question {
-            border-color: #F1C40F;
-            background: #fffcf0;
+            border-color: var(--accent);
+            background: linear-gradient(135deg, #fffcf0 0%, #fffef5 100%);
         }
 
         .question-block.discussion-question:hover {
@@ -150,74 +310,78 @@
 
         .question-label {
             font-weight: 700;
-            font-size: 16px;
-            color: #003366;
+            font-size: 17px;
+            color: var(--primary);
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
 
         .question-label .q-num {
             display: inline-block;
-            background: #003366;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             text-align: center;
-            line-height: 28px;
+            line-height: 32px;
             border-radius: 50%;
-            margin-right: 10px;
+            margin-right: 12px;
+            box-shadow: 0 2px 8px rgba(0, 51, 102, 0.3);
         }
 
         .question-block.discussion-question .question-label .q-num {
-            background: #F1C40F;
-            color: #003366;
+            background: linear-gradient(135deg, var(--accent) 0%, #f39c12 100%);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(241, 196, 15, 0.4);
         }
 
         .question-text {
             font-size: 15px;
-            color: #1e2e3f;
-            margin-bottom: 12px;
-            line-height: 1.6;
-            padding-left: 40px;
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.7;
+            padding-left: 44px;
         }
 
         .question-text .emoji-big {
-            font-size: 20px;
+            font-size: 22px;
         }
 
         .question-text ul {
-            margin-top: 6px;
-            padding-left: 20px;
+            margin-top: 8px;
+            padding-left: 22px;
             font-size: 14px;
-            color: #1e2e3f;
+            color: var(--text);
         }
 
         .question-text ul li {
-            margin-bottom: 2px;
+            margin-bottom: 4px;
         }
 
         .editable-textarea {
             width: 100%;
-            min-height: 90px;
-            padding: 12px 16px;
+            min-height: 100px;
+            padding: 14px 18px;
             font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
             font-size: 15px;
             line-height: 1.7;
             border: 2px solid #dce5ef;
-            border-radius: 10px;
+            border-radius: 12px;
             background: #ffffff;
             resize: vertical;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             color: #1a2a3a;
             overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
         }
 
         .editable-textarea:focus {
             outline: none;
-            border-color: #003366;
-            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.12), inset 0 2px 4px rgba(0, 0, 0, 0.04);
+            background: #fafcff;
         }
 
         .editable-textarea::placeholder {
@@ -228,71 +392,86 @@
 
         .hint-text {
             font-size: 13px;
-            color: #5f7a9a;
-            margin-top: 6px;
-            padding-left: 4px;
+            color: var(--muted);
+            margin-top: 10px;
+            padding-left: 44px;
         }
 
         .hint-text i {
             font-style: normal;
-            background: #eef3f9;
-            padding: 2px 10px;
+            background: linear-gradient(135deg, #eef3f9 0%, #f5f7fa 100%);
+            padding: 4px 12px;
             border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0, 51, 102, 0.08);
         }
 
         .action-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 14px;
-            margin: 36px 0 20px 0;
-            padding-top: 24px;
+            margin: 40px 0 24px 0;
+            padding-top: 28px;
             border-top: 2px solid #e6edf5;
         }
 
         .btn {
-            padding: 12px 32px;
+            padding: 14px 36px;
             font-size: 16px;
             font-weight: 700;
             border: none;
             border-radius: 40px;
             cursor: pointer;
-            transition: all 0.25s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: #f0f4fa;
-            color: #003366;
+            background: linear-gradient(135deg, #f0f4fa 0%, #e8f0fe 100%);
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1);
         }
 
         .btn-primary {
-            background: #003366;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
+            box-shadow: 0 4px 16px rgba(0, 51, 102, 0.3);
         }
 
         .btn-primary:hover {
-            background: #002244;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(0, 51, 102, 0.30);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 51, 102, 0.4);
         }
 
         .btn-danger {
-            background: #fce8e8;
+            background: linear-gradient(135deg, #fce8e8 0%, #f5d0d0 100%);
             color: #9e2a2a;
         }
 
         .btn-danger:hover {
-            background: #f5d0d0;
+            background: linear-gradient(135deg, #f5d0d0 0%, #f0c0c0 100%);
+            transform: translateY(-2px);
         }
 
         .reset-confirm {
             display: none;
-            background: #fef7e0;
+            background: linear-gradient(135deg, #fef7e0 0%, #fff9e6 100%);
             color: #7a6200;
-            padding: 10px 18px;
-            border-radius: 10px;
-            margin-top: 12px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            margin-top: 14px;
             border: 1px solid #f0d060;
             font-weight: 500;
+            animation: slideInDown 0.4s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .reset-confirm.show {
@@ -301,59 +480,63 @@
 
         .sources-box,
         .takeaways-box {
-            background: #f0f4fa;
-            border-radius: 12px;
-            padding: 20px 26px;
-            margin-top: 28px;
-            border-left: 5px solid #003366;
+            background: linear-gradient(135deg, #f0f4fa 0%, #e8f0fe 100%);
+            border-radius: 14px;
+            padding: 24px 30px;
+            margin-top: 32px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.08);
         }
 
         .sources-box h4,
         .takeaways-box h4 {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
-            color: #003366;
-            margin-bottom: 8px;
+            color: var(--primary);
+            margin-bottom: 12px;
         }
 
         .sources-box ul,
         .takeaways-box ul {
-            padding-left: 22px;
-            color: #1e2e3f;
-            line-height: 1.8;
+            padding-left: 24px;
+            color: var(--text);
+            line-height: 1.9;
             font-size: 15px;
         }
 
         .sources-box ul li {
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .sources-box ul li a {
-            color: #003366;
+            color: var(--primary);
             text-decoration: none;
             font-weight: 600;
+            transition: color 0.3s;
         }
 
         .sources-box ul li a:hover {
             text-decoration: underline;
+            color: var(--primary-light);
         }
 
         .takeaways-box ul li {
             list-style-type: "✅ ";
-            padding-left: 6px;
-            margin-bottom: 2px;
+            padding-left: 8px;
+            margin-bottom: 4px;
         }
 
         .module-footer {
-            background: #e6edf5;
-            padding: 14px 20px;
-            border-radius: 10px;
-            margin-top: 20px;
+            background: linear-gradient(135deg, #e6edf5 0%, #dce5ef 100%);
+            padding: 18px 24px;
+            border-radius: 12px;
+            margin-top: 24px;
             text-align: center;
             font-size: 15px;
-            color: #003366;
+            color: var(--primary);
             border: 1px solid #dce5ef;
             line-height: 1.8;
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.08);
         }
 
         .module-footer strong {
@@ -361,47 +544,52 @@
         }
 
         .module-footer a {
-            color: #003366;
+            color: var(--primary);
             font-weight: 700;
             text-decoration: none;
+            transition: color 0.3s;
         }
 
         .module-footer a:hover {
             text-decoration: underline;
+            color: var(--primary-light);
         }
 
         .one-thing {
-            background: #003366;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
-            padding: 16px 22px;
-            border-radius: 10px;
-            margin: 20px 0;
+            padding: 24px 28px;
+            border-radius: 14px;
+            margin: 28px 0;
             text-align: center;
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 51, 102, 0.3);
+            line-height: 1.6;
         }
 
         .one-thing span {
             display: block;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 400;
-            margin-top: 6px;
-            opacity: 0.9;
+            margin-top: 10px;
+            opacity: 0.95;
+            line-height: 1.7;
         }
 
         @media (max-width: 650px) {
             .activity-container {
-                padding: 24px 18px;
+                padding: 30px 22px;
             }
             h1 {
-                font-size: 22px;
+                font-size: 24px;
             }
             .question-text {
                 padding-left: 0;
             }
             .question-label .q-num {
                 display: inline-block;
-                margin-bottom: 6px;
+                margin-bottom: 8px;
             }
             .action-bar {
                 flex-direction: column;
@@ -410,16 +598,22 @@
                 justify-content: center;
             }
             .one-thing {
-                font-size: 15px;
-                padding: 14px 16px;
+                font-size: 16px;
+                padding: 18px 20px;
             }
             .module-footer {
                 font-size: 14px;
-                padding: 12px 16px;
+                padding: 14px 18px;
             }
             .discussion-notice {
                 font-size: 14px;
-                padding: 12px 16px;
+                padding: 14px 18px;
+            }
+            .sound-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 10px 14px;
+                font-size: 13px;
             }
         }
 
@@ -430,10 +624,38 @@
             .reset-confirm {
                 display: none !important;
             }
+            .progress-bar {
+                display: none !important;
+            }
+            .sound-toggle {
+                display: none !important;
+            }
+            .particles {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                animation: none !important;
+            }
+            .question-block {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
 <body>
+
+    <!-- Reading Progress Bar -->
+    <div class="progress-bar">
+        <div class="fill" id="progressFill"></div>
+    </div>
+
+    <!-- Subtle Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" id="soundToggle">🔊 Ambient: ON</button>
 
     <div class="activity-container" id="activityContainer">
 
@@ -468,9 +690,7 @@
             </p>
         </div>
 
-        <!-- ========================================================== -->
         <!-- QUESTION 1 – SUMMARY -->
-        <!-- ========================================================== -->
         <div class="question-block">
             <div class="question-label">
                 <span class="q-num">1</span> 📖 Summary
@@ -484,9 +704,7 @@
             <div class="hint-text"><i>💡 Hint:</i> Think about their chemical structure, persistence in the environment, and their impact on human health.</div>
         </div>
 
-        <!-- ========================================================== -->
         <!-- QUESTION 2 – HIGH-RISK SITES -->
-        <!-- ========================================================== -->
         <div class="question-block">
             <div class="question-label">
                 <span class="q-num">2</span> 🗺️ High-Risk Sites
@@ -500,9 +718,7 @@
             <div class="hint-text"><i>💡 Hint:</i> Look for: firefighting training sites, chemical plants, RAF bases, airports, sewage treatment plants, and landfills.</div>
         </div>
 
-        <!-- ========================================================== -->
         <!-- QUESTION 3 – BUSINESS IMPACT -->
-        <!-- ========================================================== -->
         <div class="question-block">
             <div class="question-label">
                 <span class="q-num">3</span> 🏢 Business Impact
@@ -521,9 +737,7 @@
             <div class="hint-text"><i>💡 Hint:</i> Think about chemical manufacturers (AGC, Angus Fire), water companies, the Ministry of Defence, and landfill operators.</div>
         </div>
 
-        <!-- ========================================================== -->
         <!-- QUESTION 4 – REGULATORY RESPONSE -->
-        <!-- ========================================================== -->
         <div class="question-block">
             <div class="question-label">
                 <span class="q-num">4</span> ⚖️ Regulatory Response
@@ -542,9 +756,7 @@
             <div class="hint-text"><i>💡 Hint:</i> Look for: Environment Agency investigations, DWI guidance (0.1 µg/l limit), monitoring programmes, and UK REACH restrictions.</div>
         </div>
 
-        <!-- ========================================================== -->
         <!-- QUESTION 5 – CONSUMER IMPACT -->
-        <!-- ========================================================== -->
         <div class="question-block">
             <div class="question-label">
                 <span class="q-num">5</span> 🛒 Consumer Impact
@@ -563,9 +775,7 @@
             <div class="hint-text"><i>💡 Hint:</i> Think about drinking water, consumer products (cosmetics, non-stick pans, waterproof clothing), and the DWI's guidance on water safety.</div>
         </div>
 
-        <!-- ========================================================== -->
         <!-- QUESTION 6 – SOLUTIONS -->
-        <!-- ========================================================== -->
         <div class="question-block">
             <div class="question-label">
                 <span class="q-num">6</span> 💡 Solutions
@@ -584,9 +794,7 @@
             <div class="hint-text"><i>💡 Hint:</i> Think about product redesign, supply chain management, investment in clean-up, and stricter regulations.</div>
         </div>
 
-        <!-- ========================================================== -->
         <!-- QUESTION 7 – KEY TAKEAWAY -->
-        <!-- ========================================================== -->
         <div class="question-block">
             <div class="question-label">
                 <span class="q-num">7</span> 🏆 Your Takeaway
@@ -600,9 +808,7 @@
             <div class="hint-text"><i>💡 Hint:</i> Think about the BIG PICTURE – what does this case teach you about business, the environment, and regulation?</div>
         </div>
 
-        <!-- ========================================================== -->
         <!-- QUESTION 8 – POST-DISCUSSION REFLECTION -->
-        <!-- ========================================================== -->
         <div class="question-block discussion-question">
             <div class="question-label">
                 <span class="q-num">8</span> 🗣️ Post-Discussion Reflection
@@ -624,7 +830,7 @@
             <div class="hint-text"><i>💡 Hint:</i> Think about the discussion questions – who should pay for clean-up? Should businesses be held accountable? What does this mean for consumers? How does this connect to PESTLE and CSR?</div>
         </div>
 
-        <!-- DISCUSSION NOTICE – Reminder for students -->
+        <!-- DISCUSSION NOTICE -->
         <div class="discussion-notice">
             <strong>🗣️ Remember:</strong> Question 8 is for <strong>AFTER</strong> the class discussion.
             <br />
@@ -633,9 +839,7 @@
             <span style="font-size: 14px;">💡 Your tutor will facilitate the discussion – be ready to share your thoughts!</span>
         </div>
 
-        <!-- ========================================================== -->
-        <!-- ONE THING – THE BIG IDEA -->
-        <!-- ========================================================== -->
+        <!-- ONE THING -->
         <div class="one-thing">
             🌊 The Business Environment – The One Thing
             <span>
@@ -645,9 +849,7 @@
             </span>
         </div>
 
-        <!-- ========================================================== -->
         <!-- ACTION BUTTONS -->
-        <!-- ========================================================== -->
         <div class="action-bar">
             <button class="btn btn-primary" id="savePdfBtn">📄 Save as PDF</button>
             <button class="btn btn-danger" id="resetBtn">🔄 Reset Answers</button>
@@ -660,9 +862,7 @@
             ✅ All answers have been cleared. Start fresh!
         </div>
 
-        <!-- ========================================================== -->
         <!-- SOURCES -->
-        <!-- ========================================================== -->
         <div class="sources-box">
             <h4>📚 Sources & Further Reading</h4>
             <ul>
@@ -673,9 +873,7 @@
             </ul>
         </div>
 
-        <!-- ========================================================== -->
         <!-- KEY TAKEAWAYS -->
-        <!-- ========================================================== -->
         <div class="takeaways-box">
             <h4>🎯 Key Takeaways from This Activity</h4>
             <ul>
@@ -687,9 +885,7 @@
             </ul>
         </div>
 
-        <!-- ========================================================== -->
         <!-- MODULE FOOTER -->
-        <!-- ========================================================== -->
         <div class="module-footer">
             <strong>Module:</strong> BMA4000-20 – The Business Environment &nbsp;|&nbsp;
             <strong>Module Leader:</strong> Mohammad Hbubati &nbsp;|&nbsp;
@@ -698,15 +894,152 @@
 
     </div>
 
-    <!-- ============================================================ -->
-    <!-- JAVASCRIPT – Auto-expand + PDF + Reset -->
-    <!-- ============================================================ -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
-    </script>
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <script>
-        (function() {
+        // ============================================================
+        // AMBIENT AUDIO SYSTEM
+        // ============================================================
+        class AmbientAudio {
+            constructor() {
+                this.enabled = true;
+                this.audioContext = null;
+                this.masterGain = null;
+                this.oscillators = [];
+                this.init();
+            }
 
+            init() {
+                try {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    this.masterGain = this.audioContext.createGain();
+                    this.masterGain.gain.value = 0.08;
+                    this.masterGain.connect(this.audioContext.destination);
+                    this.startAmbient();
+                } catch (e) {
+                    console.log('Audio not supported');
+                    this.enabled = false;
+                }
+            }
+
+            startAmbient() {
+                if (!this.audioContext || !this.enabled) return;
+
+                // Create soft, contemplative ambient pad
+                const frequencies = [130.81, 164.81, 196.00, 261.63]; // C3, E3, G3, C4
+                const now = this.audioContext.currentTime;
+
+                frequencies.forEach((freq, i) => {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+                    const filter = this.audioContext.createBiquadFilter();
+
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 800;
+                    filter.Q.value = 1;
+
+                    // Slow fade in
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.15, now + 3);
+
+                    // Subtle modulation
+                    const lfo = this.audioContext.createOscillator();
+                    const lfoGain = this.audioContext.createGain();
+                    lfo.frequency.value = 0.1 + i * 0.05;
+                    lfoGain.gain.value = 2;
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(osc.frequency);
+                    lfo.start(now);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.masterGain);
+                    osc.start(now);
+
+                    this.oscillators.push({ osc, gain, lfo, filter });
+                });
+            }
+
+            toggle() {
+                this.enabled = !this.enabled;
+                if (this.masterGain) {
+                    const now = this.audioContext.currentTime;
+                    this.masterGain.gain.linearRampToValueAtTime(
+                        this.enabled ? 0.08 : 0,
+                        now + 0.5
+                    );
+                }
+                return this.enabled;
+            }
+        }
+
+        const audio = new AmbientAudio();
+
+        // ============================================================
+        // PARTICLES
+        // ============================================================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (15 + Math.random() * 20) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.width = (2 + Math.random() * 4) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ============================================================
+        // READING PROGRESS
+        // ============================================================
+        function updateProgress() {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressFill').style.width = scrolled + '%';
+        }
+        window.addEventListener('scroll', updateProgress);
+
+        // ============================================================
+        // SCROLL ANIMATIONS
+        // ============================================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.question-block').forEach(block => {
+            observer.observe(block);
+        });
+
+        // ============================================================
+        // SOUND TOGGLE
+        // ============================================================
+        document.getElementById('soundToggle').addEventListener('click', function() {
+            const enabled = audio.toggle();
+            this.textContent = enabled ? '🔊 Ambient: ON' : '🔇 Ambient: OFF';
+        });
+
+        // ============================================================
+        // ACTIVITY LOGIC
+        // ============================================================
+        (function() {
             const container = document.getElementById('activityContainer');
             const resetBtn = document.getElementById('resetBtn');
             const saveBtn = document.getElementById('savePdfBtn');
@@ -715,7 +1048,7 @@
 
             const STORAGE_KEY = 'pfas_case_study_activity';
 
-            // ---- Auto-expand textareas ----
+            // Auto-expand textareas
             function autoExpand(el) {
                 el.style.height = 'auto';
                 el.style.height = el.scrollHeight + 'px';
@@ -729,7 +1062,7 @@
                 setTimeout(() => autoExpand(ta), 50);
             });
 
-            // ---- Save to localStorage ----
+            // Save to localStorage
             function saveToLocalStorage() {
                 const data = {};
                 textareas.forEach(ta => {
@@ -740,7 +1073,7 @@
                 } catch (e) { /* ignore */ }
             }
 
-            // ---- Load from localStorage ----
+            // Load from localStorage
             function loadFromLocalStorage() {
                 try {
                     const stored = localStorage.getItem(STORAGE_KEY);
@@ -755,7 +1088,7 @@
                 } catch (e) { /* ignore */ }
             }
 
-            // ---- Reset all answers ----
+            // Reset all answers
             function resetAllAnswers() {
                 const userConfirmed = confirm(
                     '⚠️ Are you sure you want to clear ALL your answers?\n\n' +
@@ -775,7 +1108,7 @@
                 }, 4000);
             }
 
-            // ---- Expand ALL before PDF ----
+            // Expand ALL before PDF
             function expandAllForPDF() {
                 textareas.forEach(ta => {
                     ta.style.height = 'auto';
@@ -783,7 +1116,7 @@
                 });
             }
 
-            // ---- Save as PDF ----
+            // Save as PDF
             function saveAsPDF() {
                 if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') {
                     document.activeElement.blur();
@@ -816,7 +1149,7 @@
                 }, 300);
             }
 
-            // ---- Event listeners ----
+            // Event listeners
             textareas.forEach(ta => {
                 ta.addEventListener('blur', saveToLocalStorage);
             });
@@ -826,13 +1159,12 @@
 
             window.addEventListener('beforeunload', saveToLocalStorage);
 
-            // ---- Load saved data ----
+            // Load saved data
             loadFromLocalStorage();
 
-            console.log('✅ PFAS Case Study UPDATED – Question 8 (Post-Discussion Reflection) added!');
+            console.log('✅ PFAS Case Study ENHANCED – With ambient audio, animations, and beautiful design!');
             console.log('📧 Module: BMA4000-20 – The Business Environment');
             console.log('📧 Module Leader: Mohammad Hbubati - m.hbubati@bathspa.ac.uk');
-
         })();
     </script>
 
